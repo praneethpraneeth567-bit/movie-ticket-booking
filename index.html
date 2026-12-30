@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VelvetReel — Movie Ticket Booking</title>
+  <meta name="description" content="Book cinema tickets online with interactive seat selection, showtime filtering, fare calculation, and instant digital e-tickets." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%2317151a'/%3E%3Crect x='3.5' y='5.5' width='21' height='17' rx='3' fill='none' stroke='%23e0a458' stroke-width='1.8'/%3E%3Cpath d='M12.5 11.2L17.2 14l-4.7 2.8z' fill='%23e0a458'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="VelvetReel home">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="23" height="19" rx="3.5" stroke="currentColor" stroke-width="1.8" />
+          <path d="M9 4.5v19M19 4.5v19" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" />
+          <path d="M12.5 11.2L17.2 14l-4.7 2.8v-5.6z" fill="currentColor" />
+        </svg>
+        <span class="brand-name">VelvetReel</span>
+      </a>
+
+      <div class="header-actions">
+        <span class="city-label" id="city-label">Mumbai</span>
+        <button type="button" class="btn btn-ghost" id="my-bookings-btn" aria-haspopup="dialog">
+          <span>My Bookings</span>
+          <span class="badge-count" id="bookings-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- Movie Selection -->
+    <section class="section" aria-labelledby="now-showing-heading">
+      <div class="section-head">
+        <div>
+          <h1 class="page-title" id="now-showing-heading">Now Showing</h1>
+          <p class="section-subtitle">Select a film, choose your showtime, and pick your seats.</p>
+        </div>
+        <span class="movie-count" id="movie-count">4 films</span>
+      </div>
+      <div class="movies-grid" id="movies-grid" role="listbox" aria-label="Available movies"></div>
+    </section>
+
+    <!-- Booking Workspace -->
+    <section class="booking-layout" aria-label="Showtime and seat selection">
+      <!-- Left: Schedule + Seat Map -->
+      <div class="booking-stage">
+        <div class="panel schedule-panel">
+          <div class="schedule-row">
+            <span class="control-label">Date</span>
+            <div class="date-strip" id="date-strip" role="tablist" aria-label="Select date"></div>
+          </div>
+          <div class="schedule-row">
+            <span class="control-label">Showtime</span>
+            <div class="showtime-strip" id="showtime-strip" role="tablist" aria-label="Select showtime"></div>
+          </div>
+        </div>
+
+        <div class="panel auditorium-panel">
+          <div class="auditorium-head">
+            <div>
+              <h2 class="panel-title" id="auditorium-title">Select Seats</h2>
+              <p class="panel-meta" id="auditorium-meta"></p>
+            </div>
+            <p class="seat-limit-note">Up to 8 seats per order</p>
+          </div>
+
+          <div class="screen-wrapper" aria-hidden="true">
+            <div class="screen-arc"></div>
+            <span class="screen-label">All eyes this way — Screen</span>
+          </div>
+
+          <div class="seat-map-scroll">
+            <div class="seat-map" id="seat-map" role="group" aria-label="Auditorium seat map"></div>
+          </div>
+
+          <ul class="seat-legend" aria-label="Seat status legend">
+            <li class="legend-item">
+              <span class="legend-swatch is-available" aria-hidden="true"></span>
+              <span>Available</span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-swatch is-selected" aria-hidden="true"></span>
+              <span>Selected</span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-swatch is-occupied" aria-hidden="true"></span>
+              <span>Sold</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right: Booking Summary -->
+      <aside class="summary-column" aria-label="Booking summary">
+        <div class="panel summary-panel">
+          <h2 class="panel-title summary-heading">Booking Summary</h2>
+
+          <div class="summary-movie" id="summary-movie">
+            <img src="" alt="" class="summary-poster" id="summary-poster" />
+            <div class="summary-movie-info">
+              <h3 class="summary-movie-title" id="summary-movie-title">—</h3>
+              <p class="summary-movie-meta" id="summary-movie-meta">—</p>
+              <p class="summary-show-meta" id="summary-show-meta">—</p>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="selected-seats-block">
+            <div class="block-head">
+              <span class="control-label">Selected Seats</span>
+              <button type="button" class="text-btn" id="clear-seats-btn" hidden>Clear all</button>
+            </div>
+            <div class="seat-chips" id="selected-seat-chips">
+              <p class="empty-hint">Click any available seat on the map to add it.</p>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="fare-breakdown" id="fare-breakdown">
+            <div class="fare-row muted">
+              <span>Tickets</span>
+              <span>₹0</span>
+            </div>
+          </div>
+
+          <div class="fare-total">
+            <span>Total Payable</span>
+            <span class="total-amount" id="total-amount">₹0</span>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="proceed-btn" disabled>
+            Select Seats to Book
+          </button>
+          <p class="summary-footnote">Free cancellation up to 2 hours before showtime.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="checkout-title">Confirm Booking</h2>
+        <button type="button" class="icon-btn" data-close-modal="checkout-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="checkout-recap" id="checkout-recap"></div>
+      <form id="checkout-form" novalidate>
+        <div class="field">
+          <label for="guest-name">Full Name</label>
+          <input type="text" id="guest-name" name="guestName" placeholder="e.g. Aarav Mehta" autocomplete="name" required />
+          <span class="field-error" id="guest-name-error"></span>
+        </div>
+        <div class="field">
+          <label for="guest-email">Email for E-Ticket</label>
+          <input type="email" id="guest-email" name="guestEmail" placeholder="e.g. aarav@example.com" autocomplete="email" required />
+          <span class="field-error" id="guest-email-error"></span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="checkout-modal">Back</button>
+          <button type="submit" class="btn btn-primary" id="confirm-booking-btn">Confirm &amp; Issue Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- E-Ticket Modal -->
+  <div class="modal-backdrop" id="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-title" hidden>
+    <div class="modal-card modal-card--ticket">
+      <div class="modal-header no-print">
+        <h2 class="modal-title" id="ticket-title">Your E-Ticket</h2>
+        <button type="button" class="icon-btn" data-close-modal="ticket-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="ticket-pass" id="ticket-pass"></div>
+      <div class="modal-actions no-print">
+        <button type="button" class="btn btn-ghost" id="print-ticket-btn">Print Ticket</button>
+        <button type="button" class="btn btn-primary" data-close-modal="ticket-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Bookings Modal -->
+  <div class="modal-backdrop" id="bookings-modal" role="dialog" aria-modal="true" aria-labelledby="bookings-title" hidden>
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <h2 class="modal-title" id="bookings-title">My Bookings</h2>
+        <button type="button" class="icon-btn" data-close-modal="bookings-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="bookings-list" id="bookings-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
